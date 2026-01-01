@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Pizza World</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff7a18">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Шрифт -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app">
+    <div class="card">
+
+      <header class="header">
+        <span>🍕 Pizza World</span>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="gems">💎 <span id="gems">0</span></span>
+          <button id="soundToggle" class="sound-btn">🔊</button>
+        </div>
+      </header>
+
+      <div class="pizza-area">
+        <img
+          src="https://em-content.zobj.net/source/apple/391/pizza_1f355.png"
+          id="pizza"
+          alt="pizza"
+        >
+      </div>
+
+      <div class="stats">
+        <div>Пиццы: <b id="pizzas">0</b></div>
+        <div>Доход/сек: <b id="pps">0</b></div>
+      </div>
+
+      <button class="btn main" id="clickBtn">➕ Клик (+1)</button>
+      <button class="btn" id="workerBtn">👨‍🍳 Работник (50)</button>
+
+      <section>
+        <h3>🛒 Магазин</h3>
+        <button class="btn green" id="upgradeBtn">
+          ⚡ Супер тесто (x2 клики) — 500
+        </button>
+      </section>
+
+      <section>
+        <h3>🗺 Карта мира</h3>
+        <button class="btn blue" id="regionBtn">
+          🌍 Открыть регион (1000)
+        </button>
+        <div class="small">Регион: <b id="region">1</b></div>
+      </section>
+
+      <section>
+        <h3>📊 Статистика</h3>
+        <div class="small">Всего кликов: <span id="totalClicks">0</span></div>
+        <div class="small">Всего пицц: <span id="totalPizzas">0</span></div>
+      </section>
+
+      <button class="btn prestige" id="prestigeBtn">💎 Престиж</button>
+
+    </div>
+  </div>
+
+  <!-- Скрипт игры -->
+  <script src="script.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
+</body>
+</html>
